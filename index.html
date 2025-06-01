@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packet Routing Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Packet Routing Arena</h1>
+        <p>Build a network graph, set source/target, and observe packet flow through shortest paths.</p>
+      </div>
+      <div class="controls">
+        <button id="randomBtn">Random Topology</button>
+        <button id="solveBtn">Solve Route</button>
+        <button id="trafficBtn">Start Traffic</button>
+        <button id="clearBtn" class="danger">Clear</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="canvas-wrap">
+        <canvas id="netCanvas" width="1080" height="620" aria-label="Network canvas"></canvas>
+      </div>
+
+      <aside class="panel">
+        <h2>Instructions</h2>
+        <ul>
+          <li>Click empty canvas to add router nodes.</li>
+          <li>Click two nodes to add a weighted link.</li>
+          <li><strong>Shift+click:</strong> set source node.</li>
+          <li><strong>Alt+click:</strong> set destination node.</li>
+        </ul>
+
+        <h2>Telemetry</h2>
+        <div class="stat-grid">
+          <article><span>Nodes</span><strong id="nodeStat">0</strong></article>
+          <article><span>Links</span><strong id="edgeStat">0</strong></article>
+          <article><span>Route Cost</span><strong id="costStat">-</strong></article>
+          <article><span>Packets Delivered</span><strong id="packetStat">0</strong></article>
+        </div>
+
+        <h2>Route</h2>
+        <pre id="routeView">Run route solver to view path.</pre>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
